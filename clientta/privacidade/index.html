@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Política de Privacidade do aplicativo Clientta — LGPD, dados locais, Firebase, Firestore, Stripe, lembretes e backup." />
+  <title>Política de Privacidade — Clientta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/legal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header>
+    <a class="brand" href="../">Client<span>ta</span></a>
+    <nav aria-label="Documentos">
+      <a href="../privacidade/" aria-current="page">Privacidade</a>
+      <a href="../assinatura/">Assinatura Pro</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <h1>Política de Privacidade — Clientta</h1>
+    <p class="meta">
+      <strong>Última atualização:</strong> 7 de agosto de 2026<br />
+      <strong>Versão do documento:</strong> 1.0<br />
+      <strong>Contato do controlador:</strong>
+      <a href="mailto:igorsthaynny@gmail.com?subject=%5BClientta%5D%20Privacidade">igorsthaynny@gmail.com</a>
+    </p>
+
+    <p>
+      Esta Política de Privacidade (“<strong>Política</strong>”) descreve como o aplicativo
+      <strong>Clientta</strong> (“<strong>App</strong>”, “<strong>nós</strong>” ou “<strong>controlador</strong>”)
+      trata dados pessoais no contexto de suas funcionalidades de CRM de atendimentos
+      (agenda, clientes, histórico de negociação, sincronização na nuvem e assinatura Pro).
+    </p>
+    <p>
+      O tratamento é realizado em conformidade com a
+      <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong>,
+      o <strong>Marco Civil da Internet (Lei nº 12.965/2014)</strong>, o
+      <strong>Código de Defesa do Consumidor (Lei nº 8.078/1990)</strong>, quando aplicável
+      à relação de consumo da assinatura Pro, e demais normas brasileiras pertinentes.
+    </p>
+    <p>
+      Ao instalar, cadastrar-se ou utilizar o Clientta, você declara ter lido e compreendido
+      esta Política. Se não concordar com seus termos, não utilize o App.
+    </p>
+
+    <nav class="toc" aria-label="Índice">
+      <strong>Índice</strong>
+      <ol>
+        <li><a href="#glossario">Glossário</a></li>
+        <li><a href="#controlador">Controlador e canal de contato</a></li>
+        <li><a href="#publico">Público-alvo e elegibilidade</a></li>
+        <li><a href="#resumo">Resumo executivo</a></li>
+        <li><a href="#dados">Dados pessoais tratados</a></li>
+        <li><a href="#terceiros">Dados de clientes inseridos por você</a></li>
+        <li><a href="#nao-coletamos">Dados que não coletamos</a></li>
+        <li><a href="#sensiveis">Dados pessoais sensíveis</a></li>
+        <li><a href="#finalidades">Finalidades e bases legais</a></li>
+        <li><a href="#permissoes">Permissões do dispositivo</a></li>
+        <li><a href="#local">Armazenamento local (offline-first)</a></li>
+        <li><a href="#firebase-auth">Firebase Authentication</a></li>
+        <li><a href="#firestore">Cloud Firestore (plano Pro)</a></li>
+        <li><a href="#functions">Cloud Functions</a></li>
+        <li><a href="#stripe">Stripe (assinatura Pro)</a></li>
+        <li><a href="#lembretes">Lembretes locais (plano Pro)</a></li>
+        <li><a href="#backup">Exportação e importação de backup (plano Pro)</a></li>
+        <li><a href="#contato-externo">Ligação, WhatsApp e navegador externo</a></li>
+        <li><a href="#operadores">Operadores e compartilhamento</a></li>
+        <li><a href="#internacional">Transferência internacional</a></li>
+        <li><a href="#decisoes">Decisões automatizadas e perfilamento</a></li>
+        <li><a href="#seguranca">Segurança da informação</a></li>
+        <li><a href="#incidentes">Incidentes de segurança</a></li>
+        <li><a href="#retencao">Retenção e eliminação</a></li>
+        <li><a href="#direitos">Direitos do titular (LGPD)</a></li>
+        <li><a href="#revogacao">Revogação de consentimento</a></li>
+        <li><a href="#menores">Crianças e adolescentes</a></li>
+        <li><a href="#marco-civil">Registros de acesso (Marco Civil)</a></li>
+        <li><a href="#consumidor">Relação de consumo (assinatura Pro)</a></li>
+        <li><a href="#cookies">Cookies e tecnologias similares</a></li>
+        <li><a href="#alteracoes">Alterações desta Política</a></li>
+        <li><a href="#legislacao">Legislação aplicável e foro</a></li>
+        <li><a href="#contato">Contato e ANPD</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="glossario">1. Glossário (LGPD, art. 5º)</h2>
+    <table>
+      <caption>Termos utilizados nesta Política</caption>
+      <thead>
+        <tr><th scope="col">Termo</th><th scope="col">Significado neste App</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Dado pessoal</strong></td>
+          <td>Informação relacionada a pessoa natural identificada ou identificável (ex.: e-mail, nome de cliente, telefone).</td>
+        </tr>
+        <tr>
+          <td><strong>Titular</strong></td>
+          <td>Pessoa a quem se referem os dados — você (usuário do App) ou terceiros (seus clientes) cujos dados você cadastra.</td>
+        </tr>
+        <tr>
+          <td><strong>Controlador</strong></td>
+          <td>Pessoa responsável pelas decisões sobre o tratamento no âmbito do Clientta (identificado na seção 2).</td>
+        </tr>
+        <tr>
+          <td><strong>Operador</strong></td>
+          <td>Prestador que trata dados em nome do controlador (ex.: Google/Firebase, Stripe).</td>
+        </tr>
+        <tr>
+          <td><strong>Tratamento</strong></td>
+          <td>Qualquer operação com dados pessoais: coleta, armazenamento, uso, compartilhamento, eliminação etc.</td>
+        </tr>
+        <tr>
+          <td><strong>Encarregado (DPO)</strong></td>
+          <td>Canal de comunicação com titulares e ANPD; para este App, o contato indicado na seção 2.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="controlador">2. Controlador e canal de contato</h2>
+    <table>
+      <caption>Identificação do controlador</caption>
+      <thead>
+        <tr><th scope="col">Campo</th><th scope="col">Informação</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Nome</strong></td><td>Igor Sthaynny</td></tr>
+        <tr><td><strong>Papel</strong></td><td>Desenvolvedor independente e responsável pelo Clientta</td></tr>
+        <tr><td><strong>Natureza</strong></td><td>Pessoa física, sem pessoa jurídica específica vinculada a esta Política</td></tr>
+        <tr><td><strong>E-mail</strong></td><td><a href="mailto:igorsthaynny@gmail.com">igorsthaynny@gmail.com</a></td></tr>
+        <tr><td><strong>Assunto sugerido</strong></td><td><code>Privacidade — Clientta</code></td></tr>
+      </tbody>
+    </table>
+    <p>
+      O Clientta é um CRM de atendimentos voltado a consultores, agentes de crédito, seguros
+      e profissionais autônomos que precisam organizar agenda e contexto de negociação com clientes.
+    </p>
+
+    <h2 id="publico">3. Público-alvo e elegibilidade</h2>
+    <p>
+      O App destina-se a <strong>maiores de 18 anos</strong>, capazes civilmente, que exerçam
+      atividade profissional ou comercial de atendimento a clientes. Não é direcionado a crianças
+      ou adolescentes (ver seção 22).
+    </p>
+
+    <h2 id="resumo">4. Resumo executivo</h2>
+    <table>
+      <caption>Visão geral do tratamento de dados no Clientta</caption>
+      <thead>
+        <tr><th scope="col">Pergunta</th><th scope="col">Resposta</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>O App funciona sem internet?</td>
+          <td><strong>Sim.</strong> Agendamentos e notas ficam primeiro no aparelho (offline-first).</td>
+        </tr>
+        <tr>
+          <td>Os dados sobem para a nuvem automaticamente?</td>
+          <td><strong>Não</strong> no plano gratuito. No <strong>Pro</strong>, com login e assinatura ativa, há sincronização com Firestore.</td>
+        </tr>
+        <tr>
+          <td>Vendemos ou alugamos dados para anunciantes?</td>
+          <td><strong>Não.</strong></td>
+        </tr>
+        <tr>
+          <td>Há rastreamento publicitário ou perfilamento comercial?</td>
+          <td><strong>Não</strong> na versão atual do App.</td>
+        </tr>
+        <tr>
+          <td>O pagamento Pro é processado no App?</td>
+          <td><strong>Não.</strong> Checkout seguro da Stripe abre no navegador; o App não armazena dados completos de cartão.</td>
+        </tr>
+        <tr>
+          <td>Lembretes de atendimento passam por servidor nosso?</td>
+          <td><strong>Não.</strong> São disparados localmente no aparelho (plano Pro).</td>
+        </tr>
+        <tr>
+          <td>Backup exportado fica conosco?</td>
+          <td><strong>Não.</strong> O arquivo JSON é gerado no aparelho e compartilhado por você (e-mail, Drive etc.).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="dados">5. Dados pessoais tratados</h2>
+    <p>Conforme as funcionalidades que você utiliza, podemos tratar as categorias abaixo.</p>
+
+    <h3>5.1 Dados do usuário titular da conta</h3>
+    <ul>
+      <li><strong>E-mail</strong> e <strong>senha</strong> (cadastro com e-mail e senha via Firebase Authentication)</li>
+      <li><strong>Identificador único</strong> (<code>uid</code>) gerado pelo Firebase Auth</li>
+      <li><strong>Nome e foto de perfil</strong> quando você optar por login com Google</li>
+      <li><strong>Tokens de sessão</strong> e metadados de autenticação necessários ao login</li>
+      <li><strong>Status e metadados da assinatura Pro</strong> (situação, identificadores Stripe, fim do período vigente, cancelamento, motivo de cancelamento por inatividade)</li>
+      <li><strong>Data da última atividade</strong> (<code>lastActivityAt</code>) para política de inatividade da assinatura Pro</li>
+      <li><strong>Preferências locais</strong>: onboarding concluído, configurações de lembretes (ativado/desativado, antecedência em minutos)</li>
+    </ul>
+
+    <h3>5.2 Dados de agendamentos (<code>ServiceAppointment</code>)</h3>
+    <ul>
+      <li>Nome do cliente</li>
+      <li>Telefone do cliente</li>
+      <li>Tipo de serviço</li>
+      <li>Data do atendimento</li>
+      <li>Horário de início e fim</li>
+      <li>Status (agendado, concluído, cancelado)</li>
+      <li>Notas e observações</li>
+      <li>Identificador de série (<code>seriesId</code>) para agendamentos recorrentes</li>
+      <li>Identificador interno do registro</li>
+    </ul>
+
+    <h3>5.3 Dados de atendimento e negociação (<code>EncounterNote</code>)</h3>
+    <ul>
+      <li>Telefone do cliente (chave de agrupamento)</li>
+      <li>Conteúdo da anotação de encontro ou negociação</li>
+      <li>Data e hora do registro</li>
+      <li>Identificador interno do registro</li>
+    </ul>
+
+    <h3>5.4 Dados técnicos e de diagnóstico</h3>
+    <ul>
+      <li>Informações mínimas para operação do App (versão, estado de conectividade exibido na interface)</li>
+      <li>Logs de erro ou diagnóstico gerados por serviços de infraestrutura (Firebase), quando habilitados</li>
+    </ul>
+    <p>
+      Na versão atual, o Clientta <strong>não integra</strong> Firebase Analytics nem Firebase Crashlytics
+      no aplicativo Flutter. Caso isso venha a mudar, esta Política será atualizada antes ou no momento
+      da disponibilização da funcionalidade.
+    </p>
+
+    <h2 id="terceiros">6. Dados de clientes inseridos por você (terceiros)</h2>
+    <p>
+      Ao cadastrar nome, telefone, notas ou histórico de <strong>seus clientes</strong>, você trata
+      dados pessoais de <strong>terceiros</strong>. Nesse contexto:
+    </p>
+    <ul>
+      <li>
+        <strong>Você</strong> é, em regra, o <strong>controlador</strong> em relação aos dados dos seus
+        clientes, pois define a finalidade comercial do relacionamento.
+      </li>
+      <li>
+        O Clientta atua como <strong>operador/meio técnico</strong> para armazenar e exibir esses dados
+        conforme suas instruções no App.
+      </li>
+      <li>
+        Você declara possuir <strong>base legal</strong> para tratar esses dados (ex.: execução de contrato,
+        legítimo interesse na relação comercial ou consentimento do cliente, quando aplicável).
+      </li>
+      <li>
+        Recomendamos informar seus clientes sobre o uso de ferramentas digitais para gestão de atendimentos,
+        quando exigido pela LGPD ou por contratos que você mantenha com eles.
+      </li>
+    </ul>
+
+    <h2 id="nao-coletamos">7. Dados que não coletamos</h2>
+    <p>Salvo o que você voluntariamente digitar em campos de texto, o Clientta <strong>não</strong> coleta:</p>
+    <ul>
+      <li>Localização GPS ou geolocalização contínua</li>
+      <li>Lista de contatos do aparelho</li>
+      <li>Fotos, câmera, microfone ou arquivos multimídia</li>
+      <li>Dados biométricos</li>
+      <li>Histórico de navegação fora do App</li>
+      <li>Dados bancários completos ou número integral de cartão (processados apenas pela Stripe no checkout)</li>
+    </ul>
+
+    <h2 id="sensiveis">8. Dados pessoais sensíveis</h2>
+    <p>
+      O Clientta <strong>não solicita</strong> dados sensíveis previstos no art. 5º, II, da LGPD
+      (origem racial ou étnica, convicção religiosa, opinião política, filiação sindical, dados
+      de saúde, vida sexual, dado genético ou biométrico).
+    </p>
+    <p>
+      Se você incluir informações sensíveis em campos livres de <strong>notas</strong>, o tratamento
+      ocorre sob sua responsabilidade como controlador dos dados do cliente, e recomendamos evitar
+      esse tipo de conteúdo salvo quando estritamente necessário e amparado por base legal adequada
+      (incluindo consentimento específico, quando couber).
+    </p>
+
+    <h2 id="finalidades">9. Finalidades e bases legais (LGPD, art. 7º)</h2>
+    <table>
+      <caption>Finalidades do tratamento e bases legais</caption>
+      <thead>
+        <tr>
+          <th scope="col">Finalidade</th>
+          <th scope="col">Dados envolvidos</th>
+          <th scope="col">Base legal (LGPD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Criar e autenticar sua conta</td>
+          <td>E-mail, senha, <code>uid</code>, perfil Google</td>
+          <td>Execução de contrato (art. 7º, V) e procedimentos preliminares</td>
+        </tr>
+        <tr>
+          <td>Exibir painel do dia, agenda, clientes e atendimento</td>
+          <td>Agendamentos, notas, telefones, nomes</td>
+          <td>Execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td>Armazenar dados localmente (offline-first)</td>
+          <td>Todo o conteúdo de <code>clientta_data.json</code></td>
+          <td>Execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td>Sincronizar entre aparelhos (Pro)</td>
+          <td>Agendamentos, notas, perfil, <code>lastActivityAt</code></td>
+          <td>Execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td>Processar assinatura Pro e liberar recursos pagos</td>
+          <td>E-mail, <code>uid</code>, status de assinatura</td>
+          <td>Execução de contrato (art. 7º, V) e cumprimento de obrigação legal fiscal (art. 7º, II)</td>
+        </tr>
+        <tr>
+          <td>Enviar lembretes locais antes do atendimento (Pro)</td>
+          <td>Nome do cliente, horário, tipo de serviço</td>
+          <td>Execução de contrato (art. 7º, V); consentimento para notificações do SO, quando exigido</td>
+        </tr>
+        <tr>
+          <td>Exportar/importar backup JSON (Pro)</td>
+          <td>Cópia dos dados locais</td>
+          <td>Execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td>Aplicar limites do plano gratuito</td>
+          <td>Contagem de atendimentos e séries ativas</td>
+          <td>Execução de contrato (art. 7º, V)</td>
+        </tr>
+        <tr>
+          <td>Cancelar assinatura Pro por inatividade</td>
+          <td><code>lastActivityAt</code>, status de assinatura</td>
+          <td>Execução de contrato (art. 7º, V) e legítimo interesse (art. 7º, IX), conforme <a href="../assinatura/">Política de Assinatura</a></td>
+        </tr>
+        <tr>
+          <td>Segurança, prevenção a fraudes e suporte</td>
+          <td>Logs técnicos, e-mail de contato</td>
+          <td>Legítimo interesse (art. 7º, IX) e/ou cumprimento de obrigação legal</td>
+        </tr>
+        <tr>
+          <td>Responder solicitações de titulares e autoridades</td>
+          <td>Dados pertinentes à solicitação</td>
+          <td>Cumprimento de obrigação legal (art. 7º, II) e exercício de direitos (art. 7º, VI)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="permissoes">10. Permissões do dispositivo</h2>
+    <table>
+      <caption>Permissões solicitadas e finalidade</caption>
+      <thead>
+        <tr><th scope="col">Permissão / recurso</th><th scope="col">Plataforma</th><th scope="col">Finalidade</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Notificações (<code>POST_NOTIFICATIONS</code>)</td>
+          <td>Android 13+</td>
+          <td>Lembretes locais de atendimento (Pro)</td>
+        </tr>
+        <tr>
+          <td>Notificações</td>
+          <td>iOS</td>
+          <td>Lembretes locais de atendimento (Pro)</td>
+        </tr>
+        <tr>
+          <td>Reinício após boot (<code>RECEIVE_BOOT_COMPLETED</code>)</td>
+          <td>Android</td>
+          <td>Reagendar lembretes após reiniciar o aparelho</td>
+        </tr>
+        <tr>
+          <td>Vibração / despertar tela</td>
+          <td>Android</td>
+          <td>Alertas de lembrete</td>
+        </tr>
+        <tr>
+          <td>Intents <code>tel:</code>, <code>sms:</code>, <code>https://wa.me</code></td>
+          <td>Android / iOS</td>
+          <td>Abrir discador, SMS ou WhatsApp quando você toca em ações de contato — o App não lê sua lista de contatos</td>
+        </tr>
+        <tr>
+          <td>Seleção de arquivo</td>
+          <td>Android / iOS</td>
+          <td>Importar backup JSON (Pro), mediante sua escolha explícita</td>
+        </tr>
+        <tr>
+          <td>Compartilhamento de arquivo</td>
+          <td>Android / iOS</td>
+          <td>Exportar backup JSON (Pro), mediante sua ação</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Você pode revogar permissões nas configurações do sistema operacional; isso pode limitar
+      lembretes ou outras funções dependentes delas.
+    </p>
+
+    <h2 id="local">11. Armazenamento local (offline-first)</h2>
+    <p>
+      O Clientta adota arquitetura <strong>offline-first</strong>: seus dados ficam disponíveis
+      imediatamente no dispositivo.
+    </p>
+    <table>
+      <caption>Armazenamento local</caption>
+      <thead>
+        <tr><th scope="col">Aspecto</th><th scope="col">Detalhe</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Arquivo</strong></td><td><code>clientta_data.json</code></td></tr>
+        <tr><td><strong>Local</strong></td><td>Diretório privado de documentos do aplicativo no aparelho</td></tr>
+        <tr><td><strong>Chaves principais</strong></td><td><code>appointments</code>, <code>encounterNotes</code>, <code>profile</code></td></tr>
+        <tr><td><strong>Acesso</strong></td><td>Restrito ao sandbox do App; outros aplicativos não acessam sem permissões especiais do SO</td></tr>
+        <tr><td><strong>Envio automático à nuvem</strong></td><td><strong>Não</strong>, exceto com plano Pro ativo e sincronização habilitada</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Desinstalar o App ou limpar dados do aplicativo nas configurações do sistema pode
+      <strong>apagar permanentemente</strong> o arquivo local. Mantenha backup Pro exportado
+      se precisar preservar cópia.
+    </p>
+
+    <h2 id="firebase-auth">12. Firebase Authentication</h2>
+    <p>
+      Utilizamos <strong>Firebase Authentication</strong>, operado pela <strong>Google LLC</strong>, para:
+    </p>
+    <ul>
+      <li>Cadastro e login com e-mail e senha</li>
+      <li>Login com Google (<code>google_sign_in</code> + credencial OAuth)</li>
+      <li>Manutenção de sessão e identificação (<code>uid</code>) para sync e billing</li>
+    </ul>
+    <p>
+      A senha é tratada pelo Firebase Auth; o Clientta não armazena senha em texto puro no arquivo local.
+      Consulte a <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">política de privacidade do Firebase</a>.
+    </p>
+
+    <h2 id="firestore">13. Cloud Firestore (plano Pro)</h2>
+    <p>
+      Com assinatura <strong>Pro</strong> ativa e usuário autenticado, agendamentos e notas podem ser
+      sincronizados no <strong>Cloud Firestore</strong> (Google LLC), organizados assim:
+    </p>
+    <table>
+      <caption>Estrutura de dados na nuvem</caption>
+      <thead>
+        <tr><th scope="col">Caminho</th><th scope="col">Conteúdo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users/{uid}</code></td><td>Perfil, <code>subscription</code>, <code>lastActivityAt</code>, metadados da conta</td></tr>
+        <tr><td><code>users/{uid}/appointments/{id}</code></td><td>Cópia dos agendamentos sincronizados</td></tr>
+        <tr><td><code>users/{uid}/encounterNotes/{id}</code></td><td>Cópia das notas de atendimento sincronizadas</td></tr>
+      </tbody>
+    </table>
+    <p>
+      O campo <code>subscription</code> é atualizado <strong>exclusivamente pelo backend</strong>
+      (Cloud Functions e webhooks Stripe). O App <strong>lê</strong> o entitlement para liberar recursos Pro,
+      mas <strong>não escreve</strong> diretamente o status de assinatura.
+    </p>
+    <p>
+      Regras de segurança do Firestore restringem leitura e escrita ao usuário autenticado
+      correspondente ao <code>uid</code> do path.
+    </p>
+
+    <h2 id="functions">14. Cloud Functions (Firebase)</h2>
+    <p>
+      Funções serverless processam operações que não devem ocorrer no cliente, incluindo:
+    </p>
+    <ul>
+      <li>Criação de sessão de checkout Stripe (<code>createSubscription</code>)</li>
+      <li>Consulta de preços (<code>getPlanPricing</code>)</li>
+      <li>Sincronização de status de assinatura (<code>syncSubscriptionStatus</code>)</li>
+      <li>Cancelamento de assinatura (<code>cancelSubscription</code>)</li>
+      <li>Webhook de eventos de cobrança (<code>stripeBillingWebhook</code>)</li>
+      <li>Verificação diária de inatividade para cancelamento Pro</li>
+      <li>Atualização de <code>lastActivityAt</code> em atividades elegíveis</li>
+    </ul>
+    <p>
+      Secrets de API (chaves Stripe) permanecem <strong>apenas no servidor</strong>, nunca no aplicativo Flutter.
+    </p>
+
+    <h2 id="stripe">15. Stripe (assinatura Pro)</h2>
+    <p>
+      O plano <strong>Pro</strong> é cobrado pela <strong>Stripe, Inc.</strong> mediante assinatura mensal recorrente.
+    </p>
+    <ol>
+      <li>Você solicita a assinatura na tela <strong>Plano e assinatura</strong>.</li>
+      <li>Uma Cloud Function cria a sessão de Checkout e retorna URL segura.</li>
+      <li>O pagamento ocorre no ambiente da Stripe (navegador / página hospedada).</li>
+      <li>Webhooks atualizam <code>users/{uid}.subscription</code> no Firestore.</li>
+      <li>O App libera sync, lembretes, backup e limites ilimitados conforme o entitlement.</li>
+    </ol>
+    <p>
+      Dados tratados pela Stripe podem incluir nome, e-mail, dados de pagamento e identificadores
+      de cliente/assinatura. A Stripe atua como operadora independente.
+      Consulte a <a href="https://stripe.com/br/privacy" rel="noopener noreferrer">política de privacidade da Stripe</a>
+      e a <a href="../assinatura/">Política de Assinatura Pro</a>.
+    </p>
+
+    <h2 id="lembretes">16. Lembretes locais (plano Pro)</h2>
+    <p>
+      No plano Pro, você pode ativar avisos antes do horário do atendimento (padrão: 15 minutos;
+      opções: 15, 30 ou 60 minutos). O App usa <code>flutter_local_notifications</code> para agendar
+      alertas <strong>no próprio aparelho</strong>.
+    </p>
+    <ul>
+      <li>O conteúdo do lembrete usa dados já presentes na agenda (nome do cliente, horário, tipo de serviço).</li>
+      <li><strong>Não</strong> enviamos push por servidor próprio nem SMS.</li>
+      <li>Após reinício do aparelho (Android), lembretes podem ser reagendados localmente.</li>
+    </ul>
+
+    <h2 id="backup">17. Exportação e importação de backup (plano Pro)</h2>
+    <p>Recurso Pro para cópia manual dos dados:</p>
+    <ul>
+      <li><strong>Exportar:</strong> gera arquivo JSON com schema versionado, data de exportação e conteúdo de <code>clientta_data.json</code>.</li>
+      <li><strong>Importar:</strong> você seleciona um arquivo JSON e confirma substituição dos dados locais.</li>
+      <li><strong>Compartilhamento:</strong> via folha de compartilhamento do sistema (e-mail, Drive, WhatsApp etc.).</li>
+    </ul>
+    <p>
+      O Clientta <strong>não armazena</strong> cópia dos arquivos exportados em seus servidores.
+      A segurança do arquivo exportado é de sua responsabilidade após o compartilhamento.
+    </p>
+
+    <h2 id="contato-externo">18. Ligação, WhatsApp e navegador externo</h2>
+    <p>
+      O App oferece atalhos para ligar ou abrir WhatsApp com base no telefone cadastrado pelo usuário.
+      Essas ações abrem aplicativos externos; o Clientta não registra o conteúdo das chamadas ou mensagens.
+    </p>
+    <p>
+      O checkout Stripe e links legais abrem no navegador ou visualização externa via
+      <code>url_launcher</code>, sem incorporar cookies de terceiros no App nativo.
+    </p>
+
+    <h2 id="operadores">19. Operadores e compartilhamento de dados</h2>
+    <p>O controlador <strong>não vende</strong> dados pessoais. Compartilhamento ocorre apenas:</p>
+    <table>
+      <caption>Destinatários e motivos</caption>
+      <thead>
+        <tr><th scope="col">Destinatário</th><th scope="col">Papel</th><th scope="col">Motivo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google LLC (Firebase Auth, Firestore, Functions)</td>
+          <td>Operadora de infraestrutura</td>
+          <td>Autenticação, hospedagem, sync e backend de billing</td>
+        </tr>
+        <tr>
+          <td>Stripe, Inc.</td>
+          <td>Operadora de pagamentos</td>
+          <td>Processamento de assinatura Pro</td>
+        </tr>
+        <tr>
+          <td>Google (login social)</td>
+          <td>Operadora</td>
+          <td>Autenticação OAuth quando você escolhe “Entrar com Google”</td>
+        </tr>
+        <tr>
+          <td>Autoridades públicas</td>
+          <td>—</td>
+          <td>Quando exigido por lei, ordem judicial ou requisição válida</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="internacional">20. Transferência internacional de dados</h2>
+    <p>
+      Firebase e Stripe podem processar dados em servidores localizados fora do Brasil
+      (incluindo Estados Unidos), conforme suas políticas e cláusulas contratuais.
+    </p>
+    <p>
+      O tratamento internacional observa os arts. 33 a 36 da LGPD, com base em garantias contratuais
+      padrão dos provedores, cláusulas de proteção de dados e níveis adequados de segurança
+      exigidos pela legislação brasileira.
+    </p>
+
+    <h2 id="decisoes">21. Decisões automatizadas e perfilamento</h2>
+    <p>
+      O Clientta <strong>não</strong> realiza decisões unicamente automatizadas com efeitos legais
+      ou significativos sobre você no sentido do art. 20 da LGPD.
+    </p>
+    <p>
+      O cancelamento de assinatura por <strong>inatividade</strong> segue regras objetivas documentadas
+      na <a href="../assinatura/">Política de Assinatura</a> (2 meses sem atividade elegível),
+      com notificação indireta via status no App e possibilidade de contato para esclarecimentos.
+    </p>
+
+    <h2 id="seguranca">22. Segurança da informação</h2>
+    <p>Medidas técnicas e organizacionais adotadas incluem:</p>
+    <ul>
+      <li>Comunicação criptografada (HTTPS/TLS) com serviços na nuvem</li>
+      <li>Autenticação obrigatória para acesso a dados sincronizados</li>
+      <li>Regras de segurança do Firestore por <code>uid</code></li>
+      <li>Segredos de API (Stripe) apenas em Cloud Functions</li>
+      <li>Ausência de SDK de pagamento com dados de cartão no app cliente</li>
+      <li>Armazenamento local no sandbox do sistema operacional</li>
+      <li>Princípio de minimização: coleta limitada ao necessário para as funcionalidades</li>
+    </ul>
+    <p>
+      Nenhum sistema é totalmente imune a riscos. Recomendamos senha forte, bloqueio biométrico
+      do aparelho e não compartilhar credenciais.
+    </p>
+
+    <h2 id="incidentes">23. Incidentes de segurança (LGPD, art. 48)</h2>
+    <p>
+      Em caso de incidente de segurança que possa acarretar risco ou dano relevante aos titulares,
+      o controlador adotará medidas de contenção e, quando exigido pela LGPD, comunicará a
+      <strong>ANPD</strong> e os titulares afetados em prazo adequado, informando natureza dos dados,
+      titulares envolvidos, medidas de mitigação e canais de contato.
+    </p>
+
+    <h2 id="retencao">24. Retenção e eliminação</h2>
+    <table>
+      <caption>Prazos de retenção</caption>
+      <thead>
+        <tr><th scope="col">Tipo de dado</th><th scope="col">Período</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Dados locais (<code>clientta_data.json</code>)</td>
+          <td>Enquanto o App estiver instalado e você não apagar os dados</td>
+        </tr>
+        <tr>
+          <td>Conta, agendamentos e notas no Firestore</td>
+          <td>Enquanto a conta existir; após exclusão solicitada, remoção em prazo razoável</td>
+        </tr>
+        <tr>
+          <td>Dados de assinatura (Stripe / Firestore)</td>
+          <td>Conforme obrigações fiscais, contábeis e contratuais aplicáveis</td>
+        </tr>
+        <tr>
+          <td>Logs técnicos</td>
+          <td>Pelo tempo necessário à segurança e diagnóstico, em prazo limitado</td>
+        </tr>
+        <tr>
+          <td>Backups exportados por você</td>
+          <td>Sob seu controle; não retidos pelo controlador</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Para solicitar exclusão da conta e dados na nuvem, envie e-mail à seção
+      <a href="#contato">Contato</a> com o e-mail cadastrado.
+    </p>
+
+    <h2 id="direitos">25. Direitos do titular (LGPD, art. 18)</h2>
+    <p>Você pode exercer, em relação aos seus dados pessoais:</p>
+    <ol>
+      <li><strong>Confirmação</strong> da existência de tratamento</li>
+      <li><strong>Acesso</strong> aos dados</li>
+      <li><strong>Correção</strong> de dados incompletos, inexatos ou desatualizados</li>
+      <li><strong>Anonimização, bloqueio ou eliminação</strong> de dados desnecessários ou excessivos</li>
+      <li><strong>Portabilidade</strong> aos demais fornecedores, mediante requisição expressa, observados segredos comercial e industrial</li>
+      <li><strong>Eliminação</strong> dos dados tratados com base no consentimento</li>
+      <li><strong>Informação</strong> sobre entidades com as quais houve compartilhamento</li>
+      <li><strong>Informação</strong> sobre a possibilidade de não consentir e consequências</li>
+      <li><strong>Revogação do consentimento</strong>, quando essa for a base legal</li>
+    </ol>
+    <p>
+      Para exercer direitos, envie solicitação para
+      <a href="mailto:igorsthaynny@gmail.com?subject=%5BClientta%5D%20Privacidade%20-%20Direitos%20LGPD">igorsthaynny@gmail.com</a>
+      informando e-mail de cadastro, descrição do pedido e documento que comprove identidade, se necessário
+      para evitar acesso indevido por terceiros.
+    </p>
+    <p>
+      Responderemos em prazo razoável, nos termos da LGPD (em regra, até 15 dias, prorrogáveis conforme a lei).
+    </p>
+    <p>
+      <strong>Portabilidade no App:</strong> usuários Pro podem exportar dados locais em JSON pela tela de plano,
+      complementando o exercício do direito de portabilidade para dados sob sua conta.
+    </p>
+
+    <h2 id="revogacao">26. Revogação de consentimento</h2>
+    <p>
+      Quando o tratamento depender de consentimento (ex.: permissão de notificações do sistema),
+      você pode revogá-lo nas configurações do aparelho ou do App, sem afetar a licitude do
+      tratamento realizado anteriormente.
+    </p>
+    <p>
+      A revogação pode limitar funcionalidades (como lembretes). O encerramento da conta pode ser
+      solicitado por e-mail.
+    </p>
+
+    <h2 id="menores">27. Crianças e adolescentes (LGPD, art. 14)</h2>
+    <p>
+      O Clientta não se destina a menores de 18 anos. Não coletamos intencionalmente dados de
+      crianças ou adolescentes para cadastro de conta. Se tomarmos conhecimento de conta criada
+      em desacordo com esta Política, poderemos excluir os dados após verificação.
+    </p>
+    <p>
+      Dados de menores inseridos por você como “cliente” em campos de atendimento são de sua
+      responsabilidade como controlador da relação comercial, devendo observar o art. 14 da LGPD
+      e o Estatuto da Criança e do Adolescente, quando aplicável.
+    </p>
+
+    <h2 id="marco-civil">28. Registros de acesso (Marco Civil da Internet)</h2>
+    <p>
+      Em conformidade com o art. 15 do Marco Civil, registros de acesso a aplicações de internet
+      (quando aplicáveis na infraestrutura de terceiros) podem ser mantidos pelos provedores
+      (Google, Stripe) sob suas políticas e obrigações legais. O Clientta não utiliza esses
+      registros para fins diversos dos descritos nesta Política.
+    </p>
+
+    <h2 id="consumidor">29. Relação de consumo — assinatura Pro (CDC)</h2>
+    <p>
+      A assinatura Pro constitui relação de consumo entre você e o fornecedor do serviço.
+      Informações sobre cobrança, cancelamento, inatividade e reembolsos estão na
+      <a href="../assinatura/">Política de Assinatura Pro</a>, em complemento a esta Política.
+    </p>
+    <p>
+      Dúvidas sobre cobrança na Stripe podem ser dirigidas ao contato indicado na seção 30 e,
+      se necessário, aos canais de defesa do consumidor (Procon) e ao Poder Judiciário.
+    </p>
+
+    <h2 id="cookies">30. Cookies e tecnologias similares</h2>
+    <p>
+      O aplicativo nativo Clientta <strong>não utiliza cookies</strong> para rastreamento.
+      Ao abrir o checkout da Stripe ou páginas legais no navegador, cookies e tecnologias
+      da Stripe ou do navegador podem ser aplicados conforme políticas desses serviços.
+    </p>
+
+    <h2 id="alteracoes">31. Alterações desta Política</h2>
+    <p>
+      Podemos atualizar esta Política para refletir mudanças no App, na legislação ou em
+      serviços de terceiros. A data de <strong>última atualização</strong> consta no topo.
+      Alterações relevantes poderão ser comunicadas pelo App, por e-mail cadastrado ou
+      na página pública desta Política.
+    </p>
+    <p>
+      O uso continuado após a publicação de alterações constitui ciência da versão vigente,
+      salvo quando nova base de consentimento for exigida por lei.
+    </p>
+
+    <h2 id="legislacao">32. Legislação aplicável e foro</h2>
+    <p>
+      Esta Política é regida pelas leis da <strong>República Federativa do Brasil</strong>.
+      Fica eleito o foro da comarca do domicílio do consumidor para dirimir controvérsias
+      decorrentes desta Política, nos termos do Código de Defesa do Consumidor, sem prejuízo
+      de competências legais específicas.
+    </p>
+
+    <h2 id="contato">33. Contato e Autoridade Nacional de Proteção de Dados (ANPD)</h2>
+    <p>
+      <strong>Controlador / canal de privacidade:</strong><br />
+      E-mail: <a href="mailto:igorsthaynny@gmail.com?subject=%5BClientta%5D%20Privacidade">igorsthaynny@gmail.com</a><br />
+      Assunto sugerido: <code>Privacidade — Clientta</code>
+    </p>
+    <p>
+      <strong>ANPD</strong> — Autoridade Nacional de Proteção de Dados:<br />
+      Site: <a href="https://www.gov.br/anpd/pt-br" rel="noopener noreferrer">www.gov.br/anpd</a>
+    </p>
+    <p>
+      <a href="../assinatura/">Política de Assinatura Pro</a> ·
+      <a href="../">Início Clientta</a>
+    </p>
+  </main>
+
+  <footer>
+  <!-- Fonte canônica Markdown: clientta/docs/legal/politica-privacidade.md -->
+    <p>Clientta — Política de Privacidade v1.0 · Português (Brasil)</p>
+  </footer>
+</body>
+</html>

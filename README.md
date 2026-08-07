@@ -21,6 +21,11 @@ GitHub Pages (plano free) **não** publica repos privados — este repo desbloqu
 │   ├── assets/legal.css
 │   ├── privacidade/
 │   └── termos/
+├── clientta/               # Legal do Clientta (CRM de atendimentos)
+│   ├── index.html
+│   ├── assets/legal.css
+│   ├── privacidade/
+│   └── assinatura/
 ├── .cursor/rules/general.mdc
 └── .github/workflows/pages.yml
 ```
@@ -37,6 +42,9 @@ Cada app = uma pasta na raiz. Ao adicionar outro app, copie o HTML para `nome-do
 | Landing Cura.li | `https://sthaynny.github.io/pages-public/cura.li/` |
 | Privacidade | `https://sthaynny.github.io/pages-public/cura.li/privacidade/` |
 | Termos | `https://sthaynny.github.io/pages-public/cura.li/termos/` |
+| Clientta — início | `https://sthaynny.github.io/pages-public/clientta/` |
+| Clientta — privacidade | `https://sthaynny.github.io/pages-public/clientta/privacidade/` |
+| Clientta — assinatura Pro | `https://sthaynny.github.io/pages-public/clientta/assinatura/` |
 
 ## Publicar
 
