@@ -25,7 +25,8 @@ GitHub Pages (plano free) **não** publica repos privados — este repo desbloqu
 │   ├── index.html
 │   ├── assets/legal.css
 │   ├── privacidade/
-│   └── assinatura/
+│   ├── assinatura/
+│   └── exclusao-de-conta/
 ├── .cursor/rules/general.mdc
 └── .github/workflows/pages.yml
 ```
@@ -45,6 +46,7 @@ Cada app = uma pasta na raiz. Ao adicionar outro app, copie o HTML para `nome-do
 | Clientta — início | `https://sthaynny.github.io/pages-public/clientta/` |
 | Clientta — privacidade | `https://sthaynny.github.io/pages-public/clientta/privacidade/` |
 | Clientta — assinatura Pro | `https://sthaynny.github.io/pages-public/clientta/assinatura/` |
+| Clientta — exclusão de conta | `https://sthaynny.github.io/pages-public/clientta/exclusao-de-conta/` |
 
 ## Publicar
 

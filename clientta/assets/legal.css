@@ -247,6 +247,18 @@ code {
   text-decoration: underline;
 }
 
+.callout {
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.callout h2 {
+  margin-top: 0;
+}
+
 footer {
   margin-top: 2.5rem;
   padding-bottom: 2.5rem;
