@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Gerencie sua assinatura Cura.li+ — login com Google, status, cancelamento e assinatura." />
+  <title>Cura.li — Minha conta</title>
+  <link rel="stylesheet" href="../assets/legal.css" />
+  <style>
+    .portal-card { margin-top: 1.5rem; }
+    .status-pill {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-danger {
+      color: #b3261e;
+      border-color: color-mix(in srgb, #b3261e 35%, var(--border));
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .user-email { font-weight: 600; word-break: break-all; }
+    #message {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 12%, var(--card));
+    }
+    #message.error {
+      background: color-mix(in srgb, #b3261e 12%, var(--card));
+      color: #b3261e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../">Cura.<span>li</span></a>
+    <nav aria-label="Documentos">
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+      <a href="../assinatura/">Assinatura</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Minha conta Cura.li+</h1>
+    <p class="meta">
+      Gerencie sua assinatura mesmo sem o app instalado. Use a mesma conta Google
+      do aplicativo.
+    </p>
+
+    <div id="signed-out" class="card portal-card">
+      <p>Entre com Google para ver o status do Cura.li+ e cancelar ou assinar.</p>
+      <button id="btn-google" class="btn btn-primary" type="button">
+        Entrar com Google
+      </button>
+    </div>
+
+    <div id="signed-in" class="card portal-card hidden">
+      <p>Conta: <span id="user-email" class="user-email"></span></p>
+      <p>Status: <span id="status-pill" class="status-pill">Carregando…</span></p>
+      <p id="plan-price" class="meta"></p>
+      <button id="btn-subscribe" class="btn btn-primary hidden" type="button">
+        Assinar Cura.li+
+      </button>
+      <button id="btn-sync" class="btn" type="button">Atualizar status</button>
+      <button id="btn-cancel" class="btn btn-danger hidden" type="button">
+        Cancelar assinatura
+      </button>
+      <button id="btn-signout" class="btn" type="button">Sair</button>
+    </div>
+
+    <div id="message" class="hidden" role="status" aria-live="polite"></div>
+
+    <p style="margin-top: 2rem;">
+      Dúvidas?
+      <a href="mailto:igorsthaynny@gmail.com">igorsthaynny@gmail.com</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>Cura.li — organização de medicamentos e lembretes para cuidadores.</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut,
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import {
+      getFunctions,
+      httpsCallable,
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-functions.js';
+
+    const firebaseConfig = {
+      apiKey: 'AIzaSyDSJC_x6cAMA2QDFYmLXAmyAhO4YvZK0Iw',
+      authDomain: 'cura-li.firebaseapp.com',
+      projectId: 'cura-li',
+      storageBucket: 'cura-li.firebasestorage.app',
+      messagingSenderId: '924250808496',
+      appId: '1:924250808496:web:6e22bf17fad1f93e059b75',
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const functions = getFunctions(app, 'southamerica-east1');
+    const provider = new GoogleAuthProvider();
+
+    const elSignedOut = document.getElementById('signed-out');
+    const elSignedIn = document.getElementById('signed-in');
+    const elEmail = document.getElementById('user-email');
+    const elStatus = document.getElementById('status-pill');
+    const elPrice = document.getElementById('plan-price');
+    const elMessage = document.getElementById('message');
+    const btnGoogle = document.getElementById('btn-google');
+    const btnSubscribe = document.getElementById('btn-subscribe');
+    const btnSync = document.getElementById('btn-sync');
+    const btnCancel = document.getElementById('btn-cancel');
+    const btnSignout = document.getElementById('btn-signout');
+
+    let currentSubscription = null;
+
+    function showMessage(text, isError = false) {
+      elMessage.textContent = text;
+      elMessage.classList.remove('hidden', 'error');
+      if (isError) elMessage.classList.add('error');
+    }
+
+    function hideMessage() {
+      elMessage.classList.add('hidden');
+      elMessage.classList.remove('error');
+    }
+
+    function statusLabel(sub) {
+      if (!sub) return 'Plano gratuito';
+      if (sub.status === 'active' || sub.status === 'trialing') return 'Cura.li+ ativo';
+      if (sub.status === 'pastDue') return 'Pagamento pendente';
+      if (sub.status === 'canceled') return 'Assinatura cancelada';
+      return 'Plano gratuito';
+    }
+
+    function hasProAccess(sub) {
+      if (!sub) return false;
+      if (sub.status === 'active' || sub.status === 'trialing') return true;
+      if (sub.accessEndsAt) {
+        return new Date(sub.accessEndsAt) > new Date();
+      }
+      return false;
+    }
+
+    function renderSubscription(sub, pricing) {
+      currentSubscription = sub;
+      const pro = hasProAccess(sub);
+      elStatus.textContent = statusLabel(sub);
+      const price = pricing?.pro?.price || 'R$ 29,90/mês';
+      elPrice.textContent = pro
+        ? 'Seu Cura.li+ está ativo nesta conta.'
+        : `Assinatura mensal: ${price}. Cancele quando quiser.`;
+      btnSubscribe.classList.toggle('hidden', pro);
+      const canCancel = sub?.plan === 'pro' && sub?.status !== 'canceled' && sub?.entitlementSource !== 'free_access';
+      btnCancel.classList.toggle('hidden', !canCancel);
+    }
+
+    async function loadPricing() {
+      try {
+        const callable = httpsCallable(functions, 'getPlanPricing');
+        const result = await callable({});
+        return result.data;
+      } catch (_) {
+        return { pro: { price: 'R$ 29,90/mês' } };
+      }
+    }
+
+    async function loadSubscription(uid) {
+      const snap = await getDoc(doc(db, 'users', uid));
+      const data = snap.data();
+      return data?.subscription || null;
+    }
+
+    async function refreshUI(user) {
+      hideMessage();
+      const pricing = await loadPricing();
+      const sub = user ? await loadSubscription(user.uid) : null;
+      renderSubscription(sub, pricing);
+    }
+
+    async function subscribe() {
+      hideMessage();
+      btnSubscribe.disabled = true;
+      try {
+        const returnUrl = window.location.href.split('?')[0] + '?billing=return';
+        const callable = httpsCallable(functions, 'createSubscription');
+        const result = await callable({ plan: 'pro', returnUrl });
+        const data = result.data;
+        if (data.isFreeAccess) {
+          showMessage('Cura.li+ ativado!');
+          await refreshUI(auth.currentUser);
+          return;
+        }
+        if (data.isSandboxCheckout) {
+          const complete = httpsCallable(functions, 'completeSandboxSubscription');
+          await complete({});
+          showMessage('Cura.li+ ativado (modo teste).');
+          await refreshUI(auth.currentUser);
+          return;
+        }
+        if (data.checkoutUrl) {
+          window.location.href = data.checkoutUrl;
+          return;
+        }
+        showMessage('Pagamento em processamento. Use "Atualizar status".');
+      } catch (error) {
+        showMessage(error.message || 'Não foi possível iniciar a assinatura.', true);
+      } finally {
+        btnSubscribe.disabled = false;
+      }
+    }
+
+    async function syncStatus() {
+      hideMessage();
+      btnSync.disabled = true;
+      try {
+        const callable = httpsCallable(functions, 'syncSubscriptionStatus');
+        const result = await callable({});
+        const sub = result.data?.subscription || null;
+        const pricing = await loadPricing();
+        renderSubscription(sub, pricing);
+        showMessage('Status atualizado.');
+      } catch (error) {
+        showMessage(error.message || 'Não foi possível atualizar.', true);
+      } finally {
+        btnSync.disabled = false;
+      }
+    }
+
+    async function cancelSub() {
+      if (!confirm('Cancelar ao fim do período já pago?')) return;
+      hideMessage();
+      btnCancel.disabled = true;
+      try {
+        const callable = httpsCallable(functions, 'cancelSubscription');
+        const result = await callable({});
+        const sub = result.data?.subscription || null;
+        const pricing = await loadPricing();
+        renderSubscription(sub, pricing);
+        showMessage('Assinatura cancelada ao fim do período atual.');
+      } catch (error) {
+        showMessage(error.message || 'Não foi possível cancelar.', true);
+      } finally {
+        btnCancel.disabled = false;
+      }
+    }
+
+    btnGoogle.addEventListener('click', async () => {
+      hideMessage();
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        showMessage(error.message || 'Falha no login.', true);
+      }
+    });
+
+    btnSubscribe.addEventListener('click', subscribe);
+    btnSync.addEventListener('click', syncStatus);
+    btnCancel.addEventListener('click', cancelSub);
+    btnSignout.addEventListener('click', async () => {
+      await signOut(auth);
+      hideMessage();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      const signedIn = !!user;
+      elSignedOut.classList.toggle('hidden', signedIn);
+      elSignedIn.classList.toggle('hidden', !signedIn);
+      if (user) {
+        elEmail.textContent = user.email || user.uid;
+        await refreshUI(user);
+        if (new URLSearchParams(window.location.search).get('billing') === 'return') {
+          await syncStatus();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
