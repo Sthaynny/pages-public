@@ -7,6 +7,9 @@ Site HTTPS do produto: landing + documentos legais.
 | Landing | `index.html` | `https://sthaynny.github.io/pages-public/cura.li/` |
 | Privacidade | `privacidade/` | `https://sthaynny.github.io/pages-public/cura.li/privacidade/` |
 | Termos | `termos/` | `https://sthaynny.github.io/pages-public/cura.li/termos/` |
+| Política assinatura | `assinatura/` | `https://sthaynny.github.io/pages-public/cura.li/assinatura/` |
+
+Portal de assinatura (assinar/cancelar): **https://cura-li.web.app/** — hospedado no Firebase (`hosting/` no repo Cura.li), não neste repositório.
 
 ## Fontes
 
