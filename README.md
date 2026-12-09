@@ -27,6 +27,12 @@ GitHub Pages (plano free) **não** publica repos privados — este repo desbloqu
 │   ├── privacidade/
 │   ├── assinatura/
 │   └── exclusao-de-conta/
+├── baby-run/               # Legal do Baby Run (jogo Android)
+│   ├── index.html
+│   ├── assets/legal.css
+│   ├── privacidade/
+│   ├── assinatura/
+│   └── exclusao-de-conta/
 ├── .cursor/rules/general.mdc
 └── .github/workflows/pages.yml
 ```
@@ -47,6 +53,8 @@ Cada app = uma pasta na raiz. Ao adicionar outro app, copie o HTML para `nome-do
 | Clientta — privacidade | `https://sthaynny.github.io/pages-public/clientta/privacidade/` |
 | Clientta — assinatura Pro | `https://sthaynny.github.io/pages-public/clientta/assinatura/` |
 | Clientta — exclusão de conta | `https://sthaynny.github.io/pages-public/clientta/exclusao-de-conta/` |
+| Baby Run — início | `https://sthaynny.github.io/pages-public/baby-run/` |
+| Baby Run — privacidade | `https://sthaynny.github.io/pages-public/baby-run/privacidade/` |
 
 ## Publicar
 

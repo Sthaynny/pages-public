@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Política de Assinatura Clientta Pro — cobrança mensal, cancelamento e inatividade." />
-  <title>Política de Assinatura — Clientta Pro</title>
+  <meta name="description" content="O jogo Baby Run é gratuito, sem compras e sem assinatura." />
+  <title>Assinatura — Baby Run</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -14,181 +14,26 @@
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header>
-    <a class="brand" href="../">Client<span>ta</span></a>
+    <a class="brand" href="../">Baby <span>Run</span></a>
     <nav aria-label="Documentos">
       <a href="../privacidade/">Privacidade</a>
-      <a href="../assinatura/" aria-current="page">Assinatura Pro</a>
-      <a href="../exclusao-de-conta/">Exclusão de conta</a>
+      <a href="../exclusao-de-conta/">Exclusão de dados</a>
     </nav>
   </header>
 
   <main id="conteudo">
-    <h1>Política de Assinatura — Clientta Pro</h1>
-    <p class="meta">
-      <strong>Última atualização:</strong> 7 de agosto de 2026<br />
-      <strong>Versão:</strong> 1.0<br />
-      <strong>Contato:</strong>
-      <a href="mailto:igorsthaynny@gmail.com?subject=%5BClientta%5D%20Assinatura">igorsthaynny@gmail.com</a>
-    </p>
-
+    <h1>Baby Run não tem assinatura</h1>
     <p>
-      Esta Política de Assinatura descreve as regras do plano <strong>Clientta Pro</strong>,
-      incluindo cobrança, benefícios, cancelamento voluntário e
-      <strong>cancelamento automático por inatividade</strong>.
-      Ao assinar o Pro, você concorda com estes termos e com a
-      <a href="../privacidade/">Política de Privacidade</a>.
-    </p>
-
-    <h2>1. Planos</h2>
-    <table>
-      <caption>Comparativo Free x Pro</caption>
-      <thead>
-        <tr><th scope="col">Recurso</th><th scope="col">Gratuito</th><th scope="col">Pro</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Painel do dia e agenda local</td><td>Sim</td><td>Sim</td></tr>
-        <tr><td>Meus Clientes e histórico de atendimento</td><td>Sim</td><td>Sim</td></tr>
-        <tr><td>Atendimentos ativos</td><td>Até 25</td><td>Ilimitado</td></tr>
-        <tr><td>Séries recorrentes ativas</td><td>Até 3</td><td>Ilimitado</td></tr>
-        <tr><td>Sincronização na nuvem (Firestore)</td><td>Não</td><td>Sim</td></tr>
-        <tr><td>Lembretes locais antes do horário</td><td>Não</td><td>Sim (15, 30 ou 60 min)</td></tr>
-        <tr><td>Exportar / importar backup JSON</td><td>Não</td><td>Sim</td></tr>
-        <tr><td>Suporte prioritário</td><td>Comunidade</td><td>Previsto (futuro)</td></tr>
-      </tbody>
-    </table>
-
-    <h2>2. Modelo de cobrança</h2>
-    <table>
-      <caption>Assinatura Pro</caption>
-      <thead>
-        <tr><th scope="col">Item</th><th scope="col">Detalhe</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>Modelo</strong></td><td>Assinatura mensal recorrente</td></tr>
-        <tr><td><strong>Processador</strong></td><td>Stripe, Inc.</td></tr>
-        <tr><td><strong>Checkout</strong></td><td>Página segura da Stripe (navegador externo)</td></tr>
-        <tr><td><strong>Preço</strong></td><td>Exibido no App antes da contratação (<code>getPlanPricing</code>)</td></tr>
-        <tr><td><strong>Moeda</strong></td><td>Conforme catálogo Stripe (ex.: BRL)</td></tr>
-        <tr><td><strong>Gestão</strong></td><td>Tela <strong>Plano e assinatura</strong> no App</td></tr>
-      </tbody>
-    </table>
-    <p>
-      O App Flutter não armazena dados completos de cartão. A Stripe processa pagamentos
-      conforme sua política de privacidade e regulamentação aplicável.
-    </p>
-
-    <h2>3. Ativação e entitlement</h2>
-    <ol>
-      <li>Você solicita assinatura na tela de plano.</li>
-      <li>Cloud Function cria sessão de Checkout e retorna URL.</li>
-      <li>Após pagamento, webhooks Stripe atualizam <code>users/{uid}.subscription</code> no Firestore.</li>
-      <li>O App libera recursos Pro ao detectar <code>subscription.status</code> ativo.</li>
-    </ol>
-    <p>
-      O aplicativo <strong>não pode</strong> alterar diretamente o status de assinatura;
-      apenas o backend autorizado (Functions + webhooks) grava o entitlement.
-    </p>
-
-    <h2>4. O que conta como uso (atividade)</h2>
-    <p>Para a política de inatividade, considera-se <strong>atividade</strong> qualquer uma das ações abaixo, com conta autenticada:</p>
-    <ul>
-      <li>Criar, editar ou excluir atendimentos na agenda</li>
-      <li>Sincronizar dados com o Firestore (plano Pro)</li>
-      <li>Qualquer escrita em <code>users/{uid}/appointments</code> ou notas de atendimento na nuvem</li>
-    </ul>
-    <p>
-      O sistema registra a data da última atividade em <code>lastActivityAt</code> no documento
-      <code>users/{uid}</code>.
-    </p>
-
-    <h2>5. Cancelamento automático por inatividade</h2>
-    <h3>5.1 Regra</h3>
-    <p>
-      Assinaturas <strong>Pro ativas</strong> ou em <strong>período de teste (<code>trialing</code>)</strong>
-      sem atividade por <strong>2 (dois) meses consecutivos</strong> são
-      <strong>canceladas automaticamente</strong> ao fim do período já pago.
-    </p>
-    <h3>5.2 Como funciona</h3>
-    <ol>
-      <li>Job diário (06:00 UTC / 03:00 horário de Brasília) verifica contas elegíveis.</li>
-      <li>Se <code>lastActivityAt</code> for anterior a 2 meses, a assinatura é marcada para cancelamento na Stripe (<code>cancel_at_period_end: true</code>).</li>
-      <li>Você <strong>mantém o acesso Pro até o fim do período já pago</strong>.</li>
-      <li>Após essa data, a conta volta ao plano gratuito.</li>
-      <li>O motivo fica em <code>subscription.canceledReason = "inactivity"</code>.</li>
-    </ol>
-    <h3>5.3 Referência de data</h3>
-    <table>
-      <thead>
-        <tr><th scope="col">Prioridade</th><th scope="col">Campo</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td><code>lastActivityAt</code></td></tr>
-        <tr><td>2</td><td><code>subscription.updatedAt</code></td></tr>
-        <tr><td>3</td><td><code>createdAt</code> da conta</td></tr>
-      </tbody>
-    </table>
-    <p>
-      Na ativação de nova assinatura, <code>lastActivityAt</code> é atualizado — você tem
-      2 meses completos a partir da ativação, mesmo sem uso imediato.
-    </p>
-    <h3>5.4 Exclusões</h3>
-    <ul>
-      <li>Contas no plano gratuito</li>
-      <li>Assinaturas já canceladas ou inativas</li>
-      <li>Assinaturas com atividade nos últimos 2 meses</li>
-    </ul>
-
-    <h2>6. Cancelamento voluntário</h2>
-    <p>
-      Você pode cancelar a qualquer momento em <strong>Plano e assinatura</strong> →
-      <strong>Cancelar assinatura</strong>.
-    </p>
-    <ul>
-      <li>Usa <code>cancel_at_period_end</code> — acesso Pro até o fim do período pago.</li>
-      <li>Não há reembolso proporcional automático salvo disposição legal ou política Stripe aplicável.</li>
-      <li>Dúvidas sobre cobrança: <a href="mailto:igorsthaynny@gmail.com">igorsthaynny@gmail.com</a>.</li>
-    </ul>
-
-    <h2>7. Pagamento em atraso</h2>
-    <p>
-      Falhas de pagamento (<code>past_due</code>) seguem o fluxo da Stripe (novas tentativas,
-      eventual suspensão). Independente da política de inatividade.
-    </p>
-
-    <h2>8. Como evitar cancelamento por inatividade</h2>
-    <p>
-      Use o App pelo menos uma vez a cada 2 meses: registre ou edite um atendimento,
-      ou sincronize a agenda (Pro ativo e conexão disponível).
-    </p>
-
-    <h2>9. Direitos do consumidor (CDC)</h2>
-    <p>
-      Esta política não limita direitos irrenunciáveis previstos no
-      <strong>Código de Defesa do Consumidor (Lei nº 8.078/1990)</strong>.
-      Informações claras sobre preço, periodicidade e cancelamento são exibidas antes da contratação.
-    </p>
-
-    <h2>10. Alterações</h2>
-    <p>
-      Esta política pode ser atualizada. A data no topo indica a versão vigente.
-      Alterações relevantes podem ser comunicadas pelo App ou por e-mail cadastrado.
-    </p>
-
-    <h2>11. Contato</h2>
-    <p>
-      <strong>E-mail:</strong>
-      <a href="mailto:igorsthaynny@gmail.com?subject=%5BClientta%5D%20Assinatura">igorsthaynny@gmail.com</a><br />
-      <strong>Assunto sugerido:</strong> <code>Assinatura — Clientta</code>
+      O jogo é <strong>gratuito</strong>, sem assinatura, sem compras dentro do app e sem anúncios.
     </p>
     <p>
       <a href="../privacidade/">Política de Privacidade</a> ·
-      <a href="../exclusao-de-conta/">Exclusão de conta</a> ·
-      <a href="../">Início Clientta</a>
+      <a href="../">Início Baby Run</a>
     </p>
   </main>
 
   <footer>
-    <p>Clientta Pro — Política de Assinatura v1.0 · Português (Brasil)</p>
+    <p>Baby Run — Igor Sthaynny</p>
   </footer>
 </body>
 </html>
