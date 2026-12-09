@@ -1,0 +1,74 @@
+{
+  "name": "Igor Sthaynny",
+  "title": "Senior Mobile Developer",
+  "tagline": "Penso em arquitetura e entrego com craft mobile — Flutter, Swift e Design Systems em produtos que escalam com qualidade e acessibilidade.",
+  "experienceYears": "8+",
+  "location": "Cajazeiras, Paraíba, Brasil",
+  "avatarUrl": "https://avatars.githubusercontent.com/u/46109133?v=4",
+  "about": [
+    "Líder técnico e desenvolvedor mobile sênior, especializado em Flutter e Swift, com experiência na gestão de times e evolução tecnológica de projetos de grande porte.",
+    "Atuo impulsionando boas práticas de arquitetura, Clean Code e SOLID, garantindo soluções escaláveis e de alta performance.",
+    "Com foco em colaboração, mentoria e processos ágeis, busco otimizar fluxos de trabalho e elevar a qualidade das entregas.",
+    "Curioso por natureza — fora do código, gosto de jogos, futebol e compartilhar tecnologia em lives."
+  ],
+  "technologies": [
+    "Flutter", "Dart", "Swift", "Kotlin", "SwiftUI", "UIKit",
+    "Clean Architecture", "SOLID", "Design Systems", "MobX", "Bloc",
+    "Firebase", "CI/CD", "Fastlane", "GitHub Actions", "Acessibilidade",
+    "pub.dev", "Tech Lead"
+  ],
+  "contacts": [
+    { "label": "E-mail", "url": "mailto:igorsthaynny@gmail.com", "kind": "email" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/igor-sthaynny/", "kind": "linkedin" },
+    { "label": "GitHub", "url": "https://github.com/Sthaynny", "kind": "github" },
+    { "label": "Medium", "url": "https://medium.com/@igorsthaynny", "kind": "medium" },
+    { "label": "Twitch", "url": "https://www.twitch.tv/uubtv0", "kind": "twitch" }
+  ],
+  "experience": [
+    {
+      "period": "Abril 2025 → atual",
+      "start": "2025-04",
+      "role": "Desenvolvedor Mobile Flutter",
+      "company": "Grupo Boticário",
+      "description": "Evolução de Design Systems com componentes acessíveis e inclusivos — da concepção à manutenção de bibliotecas em larga escala."
+    },
+    {
+      "period": "Junho 2024 → fevereiro 2025",
+      "start": "2024-06",
+      "role": "Desenvolvedor Mobile Flutter",
+      "company": "NTT DATA Europe & Latam",
+      "description": "Apps Android e iOS com Flutter e Swift: arquitetura limpa, SOLID e Clean Code. Cubit, code reviews e homologações."
+    },
+    {
+      "period": "Janeiro 2024 → maio 2024",
+      "start": "2024-01",
+      "role": "Mobile Software Engineer Sr",
+      "company": "Avonale WorkPlace",
+      "description": "Projetos automotivos com Flutter, Firebase, Fastlane e CI/CD. Liderança técnica e evolução de app legado."
+    },
+    {
+      "period": "Junho 2021 → janeiro 2024",
+      "start": "2021-06",
+      "role": "Dev Flutter",
+      "company": "Desty",
+      "description": "Desenvolvimento mobile com Flutter em produtos digitais."
+    },
+    {
+      "period": "Junho 2020 → janeiro 2024",
+      "start": "2020-06",
+      "role": "Desenvolvedor de aplicativos móveis",
+      "company": "Popcode Mobile Solutions",
+      "description": "Produtos financeiros com Flutter, Design Systems, testes e Firebase."
+    }
+  ],
+  "education": [
+    { "title": "MBA em Gestão da Qualidade de Software", "institution": "Faculdade Iguaçu", "period": "set. 2023 – mai. 2024" },
+    { "title": "Especialização em DevOps", "institution": "Faculdade Focus", "period": "jun. 2023 – fev. 2024" },
+    { "title": "Engenharia de Software", "institution": "UFERSA", "period": "2020 – dez. 2022" }
+  ],
+  "publications": [
+    { "title": "Design System: conhecendo a proporção do processo", "url": null },
+    { "title": "Habilitação quiz: um jogo para auxiliar os estudos para a prova teórica da CNH", "url": null },
+    { "title": "Git Flow: otimizando seu fluxo de trabalho", "url": "https://medium.com/@igorsthaynny" }
+  ]
+}

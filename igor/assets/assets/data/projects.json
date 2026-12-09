@@ -1,0 +1,265 @@
+{
+  "projects": [
+    {
+      "id": "cura-li",
+      "name": "Cura.li",
+      "description": "Lembretes de doses acessíveis para cuidadores — offline-first, WCAG 2.1 AA e assinatura Cura.li+.",
+      "category": "product",
+      "tags": ["Flutter", "Produto", "Acessibilidade"],
+      "url": "https://sthaynny.github.io/pages-public/cura.li/",
+      "github": null,
+      "featured": true,
+      "stats": [{ "label": "Foco", "value": "A11y AA" }]
+    },
+    {
+      "id": "clientta",
+      "name": "Clientta",
+      "description": "CRM de atendimentos para pequenos negócios — gestão de clientes, histórico e assinatura Pro.",
+      "category": "product",
+      "tags": ["Flutter", "Produto", "CRM"],
+      "url": "https://sthaynny.github.io/pages-public/clientta/",
+      "github": "https://github.com/Sthaynny/clientta",
+      "featured": true,
+      "stats": [{ "label": "Stack", "value": "Flutter" }]
+    },
+    {
+      "id": "adaptable-screen",
+      "name": "adaptable_screen",
+      "description": "Pacote Flutter que escala tamanhos de UI a partir de protótipos e do tamanho da tela.",
+      "category": "package",
+      "tags": ["Dart", "pub.dev", "UI"],
+      "url": "https://github.com/Sthaynny/adaptable_screen",
+      "github": "https://github.com/Sthaynny/adaptable_screen",
+      "featured": true,
+      "stats": [{ "label": "Tipo", "value": "Pacote" }]
+    },
+    {
+      "id": "design-system",
+      "name": "design_system",
+      "description": "Design System pessoal para acelerar estudos e novos apps com componentes reutilizáveis.",
+      "category": "package",
+      "tags": ["Dart", "Flutter", "DS"],
+      "url": "https://github.com/Sthaynny/design_system",
+      "github": "https://github.com/Sthaynny/design_system",
+      "featured": true,
+      "stats": [{ "label": "Tipo", "value": "Open Source" }]
+    },
+    {
+      "id": "habilitacao-quiz",
+      "name": "Habilitação Quiz",
+      "description": "App para estudar a prova teórica da primeira CNH — tema de publicação acadêmica.",
+      "category": "flutter",
+      "tags": ["Flutter", "Educação"],
+      "url": "https://github.com/Sthaynny/habilitacao_quiz",
+      "github": "https://github.com/Sthaynny/habilitacao_quiz",
+      "featured": true,
+      "stats": [{ "label": "Plataforma", "value": "Mobile" }]
+    },
+    {
+      "id": "micro-frontend",
+      "name": "micro_frontend",
+      "description": "Estudo de micro-frontends em Flutter — modularização e composição de apps.",
+      "category": "package",
+      "tags": ["Dart", "Arquitetura"],
+      "url": "https://github.com/Sthaynny/micro_frontend",
+      "github": "https://github.com/Sthaynny/micro_frontend",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "travels-app",
+      "name": "Travels App",
+      "description": "Roteiros de viagem com destinos, atividades e cronograma.",
+      "category": "flutter",
+      "tags": ["Flutter"],
+      "url": "https://github.com/Sthaynny/travels_app",
+      "github": "https://github.com/Sthaynny/travels_app",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "pay-flow",
+      "name": "Pay Flow",
+      "description": "App de boletos desenvolvido na NLW6 da Rocketseat.",
+      "category": "flutter",
+      "tags": ["Flutter", "NLW"],
+      "url": "https://github.com/Sthaynny/pay_flow",
+      "github": "https://github.com/Sthaynny/pay_flow",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "class-manager",
+      "name": "Class Manager",
+      "description": "Gerenciamento de alunos e turmas.",
+      "category": "flutter",
+      "tags": ["Flutter"],
+      "url": "https://github.com/Sthaynny/class_manager",
+      "github": "https://github.com/Sthaynny/class_manager",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "app-news",
+      "name": "App News",
+      "description": "App de notícias com APIs e gerenciamento de estado.",
+      "category": "flutter",
+      "tags": ["Flutter", "Bloc"],
+      "url": "https://github.com/Sthaynny/app_news",
+      "github": "https://github.com/Sthaynny/app_news",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "clean-code-course",
+      "name": "Clean Code Course",
+      "description": "Estudo prático de Clean Architecture e Clean Code em Flutter.",
+      "category": "flutter",
+      "tags": ["Arquitetura"],
+      "url": "https://github.com/Sthaynny/clean_code_course",
+      "github": "https://github.com/Sthaynny/clean_code_course",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "campo-minado",
+      "name": "Campo Minado",
+      "description": "Jogo clássico com foco em prática mobile e GitHub Actions.",
+      "category": "flutter",
+      "tags": ["Flutter", "CI"],
+      "url": "https://github.com/Sthaynny/campo_minado",
+      "github": "https://github.com/Sthaynny/campo_minado",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "flutter-gemini",
+      "name": "Flutter Gemini",
+      "description": "Integração Flutter com Gemini para exploração de IA no mobile.",
+      "category": "flutter",
+      "tags": ["IA", "Flutter"],
+      "url": "https://github.com/Sthaynny/flutter_gemini",
+      "github": "https://github.com/Sthaynny/flutter_gemini",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "conecta-ufersa",
+      "name": "Conecta UFERSA",
+      "description": "Plataforma de conexão acadêmica da UFERSA.",
+      "category": "other",
+      "tags": ["JavaScript", "Web"],
+      "url": "https://github.com/Sthaynny/conecta_ufersa",
+      "github": "https://github.com/Sthaynny/conecta_ufersa",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "popnetwork",
+      "name": "Popnetwork",
+      "description": "App Flutter de rede social / networking.",
+      "category": "flutter",
+      "tags": ["Flutter"],
+      "url": "https://github.com/Sthaynny/popnetwork",
+      "github": "https://github.com/Sthaynny/popnetwork",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "chef-delivery",
+      "name": "ChefDelivery",
+      "description": "Delivery com modularização de componentes em SwiftUI.",
+      "category": "swift",
+      "tags": ["Swift", "SwiftUI"],
+      "url": "https://github.com/Sthaynny/ChefDelivery",
+      "github": "https://github.com/Sthaynny/ChefDelivery",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "iquiz",
+      "name": "iQuiz",
+      "description": "Quiz nativo para estudo da linguagem Swift.",
+      "category": "swift",
+      "tags": ["Swift"],
+      "url": "https://github.com/Sthaynny/iQuiz",
+      "github": "https://github.com/Sthaynny/iQuiz",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "vollmed",
+      "name": "VollMed",
+      "description": "App iOS no domínio de saúde e agendamentos médicos.",
+      "category": "swift",
+      "tags": ["Swift", "Saúde"],
+      "url": "https://github.com/Sthaynny/VollMed",
+      "github": "https://github.com/Sthaynny/VollMed",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "flash-chat",
+      "name": "FlashChat",
+      "description": "Chat em tempo real para prática de iOS nativo.",
+      "category": "swift",
+      "tags": ["Swift"],
+      "url": "https://github.com/Sthaynny/FlashChat",
+      "github": "https://github.com/Sthaynny/FlashChat",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "clima-ios",
+      "name": "Clima iOS",
+      "description": "App de clima com APIs e UIKit/Swift.",
+      "category": "swift",
+      "tags": ["Swift", "UIKit"],
+      "url": "https://github.com/Sthaynny/Clima-ios",
+      "github": "https://github.com/Sthaynny/Clima-ios",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "viagens-swiftui",
+      "name": "Viagens SwiftUI",
+      "description": "App de viagens construído com SwiftUI.",
+      "category": "swift",
+      "tags": ["SwiftUI"],
+      "url": "https://github.com/Sthaynny/viagens_swift_ui",
+      "github": "https://github.com/Sthaynny/viagens_swift_ui",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "pages-public",
+      "name": "pages-public",
+      "description": "Hosting HTTPS de landings e documentos legais via GitHub Pages.",
+      "category": "other",
+      "tags": ["HTML", "GitHub Pages"],
+      "url": "https://github.com/Sthaynny/pages-public",
+      "github": "https://github.com/Sthaynny/pages-public",
+      "featured": false,
+      "stats": []
+    },
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca Comunitária",
+      "description": "Front da biblioteca comunitária com serviço Python companion.",
+      "category": "other",
+      "tags": ["JavaScript", "Python"],
+      "url": "https://github.com/Sthaynny/biblioteca_comunitaria",
+      "github": "https://github.com/Sthaynny/biblioteca_comunitaria",
+      "featured": false,
+      "stats": []
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": "Todos" },
+    { "id": "product", "label": "Produtos" },
+    { "id": "package", "label": "Pacotes & DS" },
+    { "id": "flutter", "label": "Flutter" },
+    { "id": "swift", "label": "Swift & iOS" },
+    { "id": "other", "label": "Outros" }
+  ]
+}
